@@ -214,6 +214,14 @@ footer a{color:#fff}
 .pbtn.on{animation:pp 1s infinite}@keyframes pp{50%{transform:scale(1.07)}}
 .pinfo{flex:1}.pinfo b{display:block;font-weight:900;margin-bottom:6px}
 .pbar{height:8px;border-radius:99px;background:#E3E8FB;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#FF9F1C}
+.shorts{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:22px}
+.shorts .sh{flex:0 0 200px;scroll-snap-align:start;aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;background:#1b1340;border:0;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.shorts .sh img{width:100%;height:100%;object-fit:cover;display:block}
+.shorts .sh span{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-weight:800;font-size:14px;text-align:left;line-height:1.25}
+.shorts .sh b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,0,0,.9);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
+.shorts .sh iframe,.shorts .sh video{width:100%;height:100%;border:0;display:block;object-fit:cover;background:#000}
+.allvid{margin-top:18px;aspect-ratio:16/9;max-width:720px;border-radius:22px;overflow:hidden;background:#000}
+.allvid iframe{width:100%;height:100%;border:0}
 </style>
 <link href="/assets/app-icon-180.png" rel="apple-touch-icon"/>
 </head>
@@ -224,6 +232,7 @@ footer a{color:#fff}
 <button aria-label="Menu" class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
 <ul id="menu" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
 <li><a href="#seriya">Episode 1</a></li>
+<li><a href="#video">Videos</a></li>
 <li><a href="#geroi">Heroes</a></li>
 <li><a href="#mir">World</a></li>
 <li><a href="#konkurs">Contest</a></li>
@@ -283,6 +292,44 @@ footer a{color:#fff}
 </div>
 </div>
 </section>
+<section id="video" style="background:#fff">
+<div class="wrap">
+<span class="badge">New videos</span>
+<h2>Watch TUBETU videos</h2>
+<p class="lead">Short stories about the heroes of the base. A new video every day at 19:00!</p>
+<div class="shorts" id="shortsList"></div>
+<h3 style="font-weight:900;margin-top:26px">All channel videos</h3>
+<div class="allvid"><iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UU9_IbZMQloWbc6iFJNo-HIA" title="All TUBETU videos"></iframe></div>
+<div class="btns" style="justify-content:flex-start;margin-top:14px"><a class="btn main" href="https://www.youtube.com/@tubetuapp/shorts" rel="noopener" target="_blank">All videos on YouTube</a></div>
+</div>
+</section>
+<script>
+/* Новые ролики добавлять В НАЧАЛО списка.
+   Ролик с YouTube: [ID ролика, подпись]
+   Ролик с сайта: [mp4:Имя, подпись, дата выхода] — видео assets/promo/TUBETU_Имя.mp4, обложка assets/promo/mini/Имя.jpg (400 px).
+   Ролик с датой сам появится на сайте в эту минуту (время Алматы, +05:00). Подписи перевести в i18n (strings.json + 9 языков). */
+(function(){var V=[
+ ['mp4:Pr9_Skot','Skot is scared of getting dirty 🐱','2026-12-01T19:00:00+05:00'],
+ ['mp4:Pr8_Shushik','Shushik knows every tunnel! 🐭','2026-11-30T19:00:00+05:00'],
+ ['mp4:Znakomtes_YT','Meet 10 friends from the Rock! ⭐','2026-11-29T19:00:00+05:00'],
+ ['mp4:Pr7_Vionka','Vionka: what I knit comes alive! 🦋','2026-11-29T19:00:00+05:00'],
+ ['mp4:Pr6_Dobrik','Dobrik: a one-second tour! 🛹'],
+ ['mp4:Pr5_Pizza','Who ate the pizza? Nyukh and Skot 🍕'],
+ ['mp4:Pr4_Asila','Asila and the magic lollipop 🍭'],
+ ['kjc4hOKAKpg','Who lives behind the paw door? 🐾'],
+ ['nqHT2r3kuxQ','Right password! Lisko opens the Rock 🔑'],
+ ['p9PBm9xH7a0','Ukh won\'t let strangers in! Know the password? 🦉']
+];var box=document.getElementById('shortsList');if(!box)return;var now=Date.now();
+V.forEach(function(v){if(v[2]&&Date.parse(v[2])>now)return;
+var loc=v[0].indexOf('mp4:')===0,name=loc?v[0].slice(4):'';
+var b=document.createElement('button');b.type='button';b.className='sh';b.setAttribute('aria-label','▶ '+v[1]);
+var img=loc?'/assets/promo/mini/'+name+'.jpg':'https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg';
+b.innerHTML='<img loading="lazy" alt="" src="'+img+'"><b>▶</b><span></span>';b.querySelector('span').textContent=v[1];
+b.onclick=function(){if(loc){var vd=document.createElement('video');vd.src='/assets/promo/TUBETU_'+name+'.mp4';vd.poster=img;vd.controls=true;vd.autoplay=true;vd.playsInline=true;vd.setAttribute('playsinline','');b.innerHTML='';b.appendChild(vd);var p=vd.play();if(p&&p.catch)p.catch(function(){})}
+else{b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
+b.onclick=null;b.style.cursor='default'};
+box.appendChild(b)})})();
+</script>
 <section class="dark" id="geroi">
 <div class="wrap">
 <span class="kicker">The TUBETU team</span>
