@@ -360,7 +360,8 @@ function rescue(f){rescued.indexOf(f.id)<0&&rescued.push(f.id);renderFriends();S
 function confetti(){var cols=['#FFC72C','#FF3FA4','#8BD62A','#2EA8FF','#A65BFF'];for(var i=0;i<140;i++)parts.push({x:rnd(0,VW),y:rnd(-200,-10),vx:rnd(-60,60),vy:rnd(60,260),life:3,max:3,c:cols[i%5],s:rnd(5,9),g:120,conf:true,rot:rnd(0,6)});}
 
 /* ================= UPDATE ================= */
-function update(dt){t+=dt;if(st==='menu'||st==='over'||st==='count'){ambient(dt,120);stepParts(dt);return;}
+function update(dt){t+=dt;if(st!=='pause'){if(shake>0)shake=Math.max(0,shake-dt*40);if(flash>0)flash=Math.max(0,flash-dt);if(st!=='play'&&inv>0)inv=Math.max(0,inv-dt);}
+  if(st==='menu'||st==='over'||st==='count'){ambient(dt,120);stepParts(dt);return;}
   if(st==='pause')return;
   if(st==='dying'){ambient(dt,60);stepParts(dt);P.vy+=1400*dt;P.y+=P.vy*dt;return;}
   var d=Math.min(dist/45000,1);spd=lerp(330,560,d);var turbo=power>0&&hero.id==='dobrik';var v=spd*(turbo?1.7:1);
@@ -376,7 +377,6 @@ function update(dt){t+=dt;if(st==='menu'||st==='over'||st==='count'){ambient(dt,
   // timers
   if(inv>0)inv-=dt;if(power>0){power-=dt;if(power<=0){power=0;objs.forEach(function(o){if(o.k==='drone'&&!o.hit)o.friendly=false;});}updatePower();}
   for(var k in fx)if(fx[k]>0)fx[k]-=dt;mult=fx.double>0?2:1;comboT-=dt;if(comboT<0)combo=0;
-  if(shake>0)shake=Math.max(0,shake-dt*40);if(flash>0)flash-=dt;
   // trail
   var bx=px()-20,by=P.y+4;for(var q=0;q<2;q++)parts.push({x:bx-rnd(0,20),y:by+rnd(-6,6),vx:-v*.5-rnd(0,120),vy:rnd(-30,30),life:rnd(.35,.6),max:.6,c:Math.random()<.5?hero.c:hero.c2,s:rnd(5,10),g:0,add:true});
   if(turbo&&Math.random()<.6)parts.push({x:VW+20,y:rnd(0,VH),vx:-1800,vy:0,life:.5,max:.5,c:'#ffffff',s:2,g:0,line:true});
@@ -514,7 +514,7 @@ var menuT=0;function drawMenuScene(){menuT+=1/60;}
 function loop(ts){var dt=Math.min((ts-last)/1000||0,.05);last=ts;update(dt);draw();if(AC&&musicOn)music();requestAnimationFrame(loop);}
 resize();addEventListener('resize',resize);reset();buildMenu();setSound(soundOn);requestAnimationFrame(loop);
 document.addEventListener('visibilitychange',function(){if(document.hidden&&st==='play')pause();});
-window.__tg={start:function(i){heroIdx=i||0;start();},state:function(){return {st:st,score:Math.round(score),gems:gems,lives:lives,dist:Math.floor(dist/20),zone:zone,objs:objs.length,charge:charge,power:power};},
+window.__tg={start:function(i){heroIdx=i||0;start();},state:function(){return {st:st,score:Math.round(score),gems:gems,lives:lives,dist:Math.floor(dist/20),zone:zone,objs:objs.length,charge:charge,power:power,shake:shake,flash:flash};},
   hold:function(v){holding=v;},set:function(o){if(o.dist!==undefined)dist=o.dist;if(o.charge!==undefined){charge=o.charge;updatePower();}if(o.inv!==undefined)inv=o.inv;if(o.skup)nextSkup=0;if(o.friend)nextFriend=0;if(o.bugor)nextBugor=0;},power:usePower};
 })();
 </script>
