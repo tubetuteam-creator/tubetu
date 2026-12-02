@@ -209,10 +209,9 @@ footer a{color:#fff}
 <button class="btn ghost" id="changePass" type="button">تغيير كلمة المرور</button>
 </div>
 <div class="msg" id="setMsg" role="status"></div>
-<h3 style="margin-top:22px">🔔 الأخبار بالبريد</h3>
-<p class="small">سنكتب لك عند صدور حلقة جديدة أو لعبة أو نتائج المسابقة. ليس أكثر من مرة في الأسبوع.</p>
-<button class="btn ghost" id="subBtn" style="margin-top:8px" type="button">اشترك في الأخبار</button>
-<div class="msg" id="subMsg" role="status"></div>
+<h3 style="margin-top:22px">🔔 الأخبار</h3>
+<p class="small">حلقة جديدة أو لعبة أو نتائج المسابقة — أولًا في قناتنا على Telegram.</p>
+<a class="btn ghost" href="https://t.me/tubetu_official" rel="noopener" style="margin-top:8px" target="_blank">✈ اشترك في Telegram</a>
 </div>
 </div>
 </main>
@@ -285,7 +284,6 @@ $('drawForm').addEventListener('submit',async function(ev){ev.preventDefault();v
 var ST={pending:'⏳ قيد المراجعة',approved:'✅ في المعرض',rejected:'✖ غير مقبولة'};
 async function loadMine(){if(!db||!user)return;try{var r=await db.from('drawings').select('id,child_name,status,votes').eq('owner_id',user.id).order('id',{ascending:false}).limit(10);if(r.error||!r.data||!r.data.length){$('myDrawings').innerHTML='';return;}
   $('myDrawings').innerHTML='<h3 style="margin-top:16px;font-size:17px">رسوماتي</h3>'+r.data.map(function(d){var t=document.createElement('div');t.textContent=d.child_name;return '<div class="small" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #EEF2FF"><span>'+t.innerHTML+' — '+(ST[d.status]||d.status)+'</span><span>❤ '+d.votes+(d.status==='approved'?' · <a href="/ar/risunki/#d'+d.id+'">فتح</a>':'')+'</span></div>';}).join('');}catch(e){}}
-$('subBtn').onclick=async function(){try{var r=await db.from('subscribers').insert({email:user.email});if(r.error&&!/duplicate/i.test(r.error.message))throw r.error;msg('subMsg','تم! ستصل الأخبار إلى '+user.email+'.',true);}catch(e){msg('subMsg',/relation|does not exist/i.test(e.message||'')?'الاشتراك يُفتتح قريبًا جدًا.':ruErr(e));}};
 $('saveName').onclick=async function(){var n=$('newName').value.trim();if(n.length<2)return msg('setMsg','الاسم — حرفان على الأقل.');try{var r=await db.auth.updateUser({data:{display_name:n,username:n}});if(r.error)throw r.error;user=r.data.user;render();msg('setMsg','تم حفظ الاسم.',true);}catch(e){msg('setMsg',ruErr(e));}};
 $('changePass').onclick=async function(){try{var r=await db.auth.resetPasswordForEmail(user.email,{redirectTo:SITE+'?mode=recovery'});if(r.error)throw r.error;msg('setMsg','أُرسلت رسالة لتغيير كلمة المرور إلى '+user.email+'.',true);}catch(e){msg('setMsg',ruErr(e));}};
 $('logoutBtn').onclick=async function(){try{await db.auth.signOut();}catch(e){}user=null;recovery=false;render();scrollTo(0,0);};

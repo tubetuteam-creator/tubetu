@@ -552,21 +552,16 @@ box.appendChild(b)})})();
 <p class="lead">نصنع هذا الكرتون الطيب بجهودنا الخاصة. إن أعجبك TUBETU فادعم الفريق: كل مساعدة تقرّب حلقات جديدة.</p>
 <div class="pay">
 <div><b>▶ YouTube</b>اشترك وأعجب وشارك الحلقة — هذا مجاني ويساعد كثيرًا.<br/><small class="on"><a href="https://www.youtube.com/@tubetuapp" rel="noopener" style="color:var(--navy);text-decoration:none" target="_blank">اشترك</a></small></div>
-<div><b>Kaspi</b>تحويل أو رمز QR للمشاهدين في كازاخستان.<br/><small>قريبًا</small></div>
-<div><b>Boosty</b>اشتراك بمزايا: صفحات تلوين، كواليس، مشاهدة مبكرة.<br/><small>قريبًا</small></div>
-<div><b>Patreon</b>للمشاهدين من دول أخرى.<br/><small>قريبًا</small></div>
+<div><b>✈ Telegram</b>الأخبار والعروض الأولى ونتائج المسابقة — أولًا بأول.<br/><small class="on"><a href="https://t.me/tubetu_official" rel="noopener" style="color:var(--navy);text-decoration:none" target="_blank">اشترك</a></small></div>
 </div>
-<p class="lead" style="font-size:14px;margin-top:16px">أيها الأطفال، رجاءً لا ترسلوا المال بأنفسكم — اسألوا أهلكم.</p>
 </div>
 </section>
 <section style="padding-bottom:0">
 <div class="wrap">
 <div class="tg">
-<div><h2>أخبار TUBETU</h2><p>العروض الأولى والألعاب الجديدة ونتائج المسابقة — أولًا بأول. على تيليجرام أو بالبريد.</p></div>
+<div><h2>أخبار TUBETU</h2><p>العروض الأولى والألعاب الجديدة ونتائج المسابقة — أولًا بأول. اشترك في Telegram!</p></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-<a class="btn main" href="https://t.me/tubetu_official" rel="noopener" target="_blank">Telegram</a>
-<form id="subForm" style="display:flex;gap:6px;flex-wrap:wrap"><input id="subEmail" placeholder="بريد ولي الأمر" required="" style="font:700 16px Nunito,sans-serif;padding:12px 14px;border-radius:999px;border:0;min-width:200px" type="email"/><button class="btn main" type="submit">بالبريد</button></form>
-<div id="subMsg2" style="font-weight:800;width:100%"></div>
+<a class="btn main" href="https://t.me/tubetu_official" rel="noopener" target="_blank">✈ اشترك في Telegram</a>
 </div>
 </div>
 </div>
@@ -594,8 +589,6 @@ var H={apikey:K,Authorization:'Bearer '+K};
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
 fetch(U+'?select=name,city,text&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(a){
   if(!a||!a.length)return;document.getElementById('reviewsList').innerHTML=a.map(function(x){return '<div class="review"><p>«'+esc(x.text)+'»</p><b>'+esc(x.name)+'</b>'+(x.city?' · '+esc(x.city):'')+'</div>';}).join('');}).catch(function(){});
-var sf=document.getElementById('subForm');sf.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('subEmail').value.trim(),sm=document.getElementById('subMsg2');
-  fetch(U.replace('/reviews','/subscribers'),{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify({email:em})}).then(function(r){if(!r.ok&&r.status!==409)throw 0;sf.reset();sm.textContent='تم! سنكتب فقط عن الأمور المهمة.';}).catch(function(){sm.textContent='حدث خطأ ما. حاول لاحقًا أو تابعنا على تيليجرام.';});});
 var f=document.getElementById('reviewForm'),m=document.getElementById('reviewMsg');
 f.addEventListener('submit',function(e){e.preventDefault();if(f.elements.website.value)return;
   var b=f.querySelector('button');b.disabled=true;m.style.color='';m.textContent='جارٍ الإرسال…';

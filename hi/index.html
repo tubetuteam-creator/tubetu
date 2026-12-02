@@ -552,21 +552,16 @@ box.appendChild(b)})})();
 <p class="lead">हम यह नेक कार्टून अपने दम पर बना रहे हैं। अगर TUBETU पसंद है, तो टीम का साथ दें: हर मदद नए एपिसोड को करीब लाती है।</p>
 <div class="pay">
 <div><b>▶ YouTube</b>सब्सक्राइब करें, लाइक करें और एपिसोड शेयर करें — यह मुफ़्त है और बहुत मदद करता है।<br/><small class="on"><a href="https://www.youtube.com/@tubetuapp" rel="noopener" style="color:var(--navy);text-decoration:none" target="_blank">सब्सक्राइब</a></small></div>
-<div><b>Kaspi</b>कज़ाख़स्तान के दर्शकों के लिए ट्रांसफ़र या QR कोड।<br/><small>जल्द</small></div>
-<div><b>Boosty</b>बोनस वाली सदस्यता: कलरिंग पेज, पर्दे के पीछे, जल्दी एक्सेस।<br/><small>जल्द</small></div>
-<div><b>Patreon</b>दूसरे देशों के दर्शकों के लिए।<br/><small>जल्द</small></div>
+<div><b>✈ Telegram</b>समाचार, प्रीमियर और प्रतियोगिता के नतीजे — सबसे पहले।<br/><small class="on"><a href="https://t.me/tubetu_official" rel="noopener" style="color:var(--navy);text-decoration:none" target="_blank">सब्सक्राइब</a></small></div>
 </div>
-<p class="lead" style="font-size:14px;margin-top:16px">बच्चो, खुद पैसे मत भेजो — माता-पिता से पूछो।</p>
 </div>
 </section>
 <section style="padding-bottom:0">
 <div class="wrap">
 <div class="tg">
-<div><h2>TUBETU की ख़बरें</h2><p>प्रीमियर, नए गेम और प्रतियोगिता के नतीजे — सबसे पहले। Telegram पर या ईमेल से।</p></div>
+<div><h2>TUBETU की ख़बरें</h2><p>प्रीमियर, नए गेम और प्रतियोगिता के नतीजे — सबसे पहले। Telegram पर जुड़ें!</p></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-<a class="btn main" href="https://t.me/tubetu_official" rel="noopener" target="_blank">Telegram</a>
-<form id="subForm" style="display:flex;gap:6px;flex-wrap:wrap"><input id="subEmail" placeholder="माता-पिता का ईमेल" required="" style="font:700 16px Nunito,sans-serif;padding:12px 14px;border-radius:999px;border:0;min-width:200px" type="email"/><button class="btn main" type="submit">ईमेल से</button></form>
-<div id="subMsg2" style="font-weight:800;width:100%"></div>
+<a class="btn main" href="https://t.me/tubetu_official" rel="noopener" target="_blank">✈ Telegram पर जुड़ें</a>
 </div>
 </div>
 </div>
@@ -594,8 +589,6 @@ var H={apikey:K,Authorization:'Bearer '+K};
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
 fetch(U+'?select=name,city,text&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(a){
   if(!a||!a.length)return;document.getElementById('reviewsList').innerHTML=a.map(function(x){return '<div class="review"><p>«'+esc(x.text)+'»</p><b>'+esc(x.name)+'</b>'+(x.city?' · '+esc(x.city):'')+'</div>';}).join('');}).catch(function(){});
-var sf=document.getElementById('subForm');sf.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('subEmail').value.trim(),sm=document.getElementById('subMsg2');
-  fetch(U.replace('/reviews','/subscribers'),{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify({email:em})}).then(function(r){if(!r.ok&&r.status!==409)throw 0;sf.reset();sm.textContent='हो गया! हम सिर्फ़ ज़रूरी बातें लिखेंगे।';}).catch(function(){sm.textContent='कुछ गड़बड़ हो गई। बाद में कोशिश करें या Telegram पर फ़ॉलो करें।';});});
 var f=document.getElementById('reviewForm'),m=document.getElementById('reviewMsg');
 f.addEventListener('submit',function(e){e.preventDefault();if(f.elements.website.value)return;
   var b=f.querySelector('button');b.disabled=true;m.style.color='';m.textContent='भेजा जा रहा है…';

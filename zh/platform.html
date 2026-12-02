@@ -209,10 +209,9 @@ footer a{color:#fff}
 <button class="btn ghost" id="changePass" type="button">修改密码</button>
 </div>
 <div class="msg" id="setMsg" role="status"></div>
-<h3 style="margin-top:22px">🔔 邮件新闻</h3>
-<p class="small">新剧集、新游戏或比赛结果出来时我们会写信给您。每周最多一次。</p>
-<button class="btn ghost" id="subBtn" style="margin-top:8px" type="button">订阅新闻</button>
-<div class="msg" id="subMsg" role="status"></div>
+<h3 style="margin-top:22px">🔔 新闻</h3>
+<p class="small">新剧集、新游戏或比赛结果，第一时间在我们的Telegram频道发布。</p>
+<a class="btn ghost" href="https://t.me/tubetu_official" rel="noopener" style="margin-top:8px" target="_blank">✈ 在Telegram关注</a>
 </div>
 </div>
 </main>
@@ -285,7 +284,6 @@ $('drawForm').addEventListener('submit',async function(ev){ev.preventDefault();v
 var ST={pending:'⏳ 审核中',approved:'✅ 已在画廊',rejected:'✖ 未通过'};
 async function loadMine(){if(!db||!user)return;try{var r=await db.from('drawings').select('id,child_name,status,votes').eq('owner_id',user.id).order('id',{ascending:false}).limit(10);if(r.error||!r.data||!r.data.length){$('myDrawings').innerHTML='';return;}
   $('myDrawings').innerHTML='<h3 style="margin-top:16px;font-size:17px">我的画作</h3>'+r.data.map(function(d){var t=document.createElement('div');t.textContent=d.child_name;return '<div class="small" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #EEF2FF"><span>'+t.innerHTML+' — '+(ST[d.status]||d.status)+'</span><span>❤ '+d.votes+(d.status==='approved'?' · <a href="/zh/risunki/#d'+d.id+'">打开</a>':'')+'</span></div>';}).join('');}catch(e){}}
-$('subBtn').onclick=async function(){try{var r=await db.from('subscribers').insert({email:user.email});if(r.error&&!/duplicate/i.test(r.error.message))throw r.error;msg('subMsg','好了！新闻将发送到 '+user.email+'.',true);}catch(e){msg('subMsg',/relation|does not exist/i.test(e.message||'')?'订阅马上开放。':ruErr(e));}};
 $('saveName').onclick=async function(){var n=$('newName').value.trim();if(n.length<2)return msg('setMsg','名字——至少2个字。');try{var r=await db.auth.updateUser({data:{display_name:n,username:n}});if(r.error)throw r.error;user=r.data.user;render();msg('setMsg','名字已保存。',true);}catch(e){msg('setMsg',ruErr(e));}};
 $('changePass').onclick=async function(){try{var r=await db.auth.resetPasswordForEmail(user.email,{redirectTo:SITE+'?mode=recovery'});if(r.error)throw r.error;msg('setMsg','修改密码的邮件已发送到 '+user.email+'.',true);}catch(e){msg('setMsg',ruErr(e));}};
 $('logoutBtn').onclick=async function(){try{await db.auth.signOut();}catch(e){}user=null;recovery=false;render();scrollTo(0,0);};

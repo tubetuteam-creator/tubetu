@@ -552,21 +552,16 @@ box.appendChild(b)})})();
 <p class="lead">我们靠自己的力量制作这部温暖的动画。如果你喜欢TUBETU，请支持我们的团队：每一份帮助都让新剧集更近一步。</p>
 <div class="pay">
 <div><b>▶ YouTube</b>订阅、点赞、分享剧集——免费，而且帮助很大。<br/><small class="on"><a href="https://www.youtube.com/@tubetuapp" rel="noopener" style="color:var(--navy);text-decoration:none" target="_blank">订阅</a></small></div>
-<div><b>Kaspi</b>哈萨克斯坦观众可转账或扫码。<br/><small>即将推出</small></div>
-<div><b>Boosty</b>带福利的订阅：涂色页、幕后花絮、抢先看。<br/><small>即将推出</small></div>
-<div><b>Patreon</b>其他国家的观众。<br/><small>即将推出</small></div>
+<div><b>✈ Telegram</b>新闻、首映和比赛结果，第一时间知道。<br/><small class="on"><a href="https://t.me/tubetu_official" rel="noopener" style="color:var(--navy);text-decoration:none" target="_blank">订阅</a></small></div>
 </div>
-<p class="lead" style="font-size:14px;margin-top:16px">小朋友们，请不要自己汇钱——请问爸爸妈妈。</p>
 </div>
 </section>
 <section style="padding-bottom:0">
 <div class="wrap">
 <div class="tg">
-<div><h2>TUBETU新闻</h2><p>首播、新游戏和比赛结果——第一时间知道。通过Telegram或邮件。</p></div>
+<div><h2>TUBETU新闻</h2><p>首映、新游戏和比赛结果，第一时间知道。快在Telegram关注我们！</p></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-<a class="btn main" href="https://t.me/tubetu_official" rel="noopener" target="_blank">Telegram</a>
-<form id="subForm" style="display:flex;gap:6px;flex-wrap:wrap"><input id="subEmail" placeholder="家长邮箱" required="" style="font:700 16px Nunito,sans-serif;padding:12px 14px;border-radius:999px;border:0;min-width:200px" type="email"/><button class="btn main" type="submit">通过邮件</button></form>
-<div id="subMsg2" style="font-weight:800;width:100%"></div>
+<a class="btn main" href="https://t.me/tubetu_official" rel="noopener" target="_blank">✈ 在Telegram关注</a>
 </div>
 </div>
 </div>
@@ -594,8 +589,6 @@ var H={apikey:K,Authorization:'Bearer '+K};
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
 fetch(U+'?select=name,city,text&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(a){
   if(!a||!a.length)return;document.getElementById('reviewsList').innerHTML=a.map(function(x){return '<div class="review"><p>«'+esc(x.text)+'»</p><b>'+esc(x.name)+'</b>'+(x.city?' · '+esc(x.city):'')+'</div>';}).join('');}).catch(function(){});
-var sf=document.getElementById('subForm');sf.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('subEmail').value.trim(),sm=document.getElementById('subMsg2');
-  fetch(U.replace('/reviews','/subscribers'),{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify({email:em})}).then(function(r){if(!r.ok&&r.status!==409)throw 0;sf.reset();sm.textContent='好了！我们只会发重要的消息。';}).catch(function(){sm.textContent='出了点问题。请稍后再试，或在Telegram关注我们。';});});
 var f=document.getElementById('reviewForm'),m=document.getElementById('reviewMsg');
 f.addEventListener('submit',function(e){e.preventDefault();if(f.elements.website.value)return;
   var b=f.querySelector('button');b.disabled=true;m.style.color='';m.textContent='发送中…';
