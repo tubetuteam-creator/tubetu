@@ -46,6 +46,11 @@ def build(L):
         if soup.html:
             soup.html['lang']=hl
             if L=='ar':soup.html['dir']='rtl'
+            if L=='kz':
+                # Казахскую версию браузер не должен автоматически переводить на русский
+                soup.html['translate']='no'
+                if soup.head and not soup.head.find('meta',attrs={'name':'google'}):
+                    mt=soup.new_tag('meta');mt['name']='google';mt['content']='notranslate';soup.head.append(mt)
         out=str(soup)
         # scripts: bs4 keeps script text raw, ok
         out=re.sub(r'(["\'(=])/'+LOCAL,lambda m:m.group(1)+'/'+L+'/'+m.group(0)[len(m.group(1))+1:],out)
