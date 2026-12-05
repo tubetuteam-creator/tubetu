@@ -79,3 +79,14 @@ try{var saved=localStorage.getItem('tubetu_lang');
  if(!saved&&cur==='ru'){var nl=(navigator.language||'').slice(0,2).toLowerCase();if(nl==='kk')nl='kz';
   if(nl&&nl!=='ru'&&codes.indexOf(nl)>0){var name=L[codes.indexOf(nl)][1];var tip=document.createElement('div');tip.className='tb-tip';tip.innerHTML='🌐 <a href="'+url(nl)+'">'+name+'</a> ✕';tip.onclick=function(e){if(e.target.tagName!=='A'){tip.remove();try{localStorage.setItem('tubetu_lang','ru');}catch(x){}}};document.body.appendChild(tip);setTimeout(function(){tip.remove();},9000);}}}catch(e){}
 })();
+
+/* TUBETU: время премьеры по часам зрителя — элементы с data-tz="2026-12-19T19:00:00+05:00" */
+(function(){
+var LOC={ru:'ru',kz:'kk',en:'en',tr:'tr',zh:'zh',es:'es',hi:'hi',sw:'sw',pt:'pt',ar:'ar'};
+var YO={ru:'у вас',kz:'сізде',en:'your time',tr:'sizin saatinizle',zh:'您当地时间',es:'tu hora',hi:'आपके समय से',sw:'saa yako',pt:'seu horário',ar:'بتوقيتك'};
+var m=location.pathname.match(/^\/([a-z]{2})\//),c=(m&&LOC[m[1]])?m[1]:'ru';
+function run(){var els=document.querySelectorAll('[data-tz]');for(var i=0;i<els.length;i++){var el=els[i];if(el.getAttribute('data-tz-done'))continue;var t=new Date(el.getAttribute('data-tz'));if(isNaN(t)||t.getTimezoneOffset()===-300)continue;
+var s;try{s=t.toLocaleString(LOC[c],{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){s=t.toLocaleString();}
+var sp=document.createElement('span');sp.className='tz-local';sp.style.cssText='display:block;font-size:.85em;opacity:.85;margin-top:4px';sp.textContent='🕒 '+YO[c]+': '+s;el.appendChild(sp);el.setAttribute('data-tz-done','1');}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
