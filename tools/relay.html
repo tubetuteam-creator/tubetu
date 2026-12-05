@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>relay</title></head>
+<body><script>
+// Служебная страница TUBETU: передаёт наш ролик с tubetu.com в окно, которое её открыло (для загрузки в соцсети).
+(async () => {
+  const p = new URLSearchParams(location.search);
+  const f = p.get('f') || '';
+  if (!/^[\w.-]+\.mp4$/.test(f)) return;
+  try {
+    const r = await fetch('/assets/promo/' + f);
+    const blob = await r.blob();
+    parent.postMessage({ tubetuBlob: true, name: f, blob }, '*');
+  } catch (e) {
+    parent.postMessage({ tubetuBlob: true, name: f, error: String(e) }, '*');
+  }
+})();
+</script></body></html>
