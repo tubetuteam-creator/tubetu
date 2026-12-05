@@ -269,6 +269,14 @@ footer a{color:#fff}
 </div>
 <div class="wrap" style="text-align:center;margin-top:14px"><button class="kshare" onclick="var b=document.querySelector('.tb-share');if(b)b.click();" type="button">📤 Compartilhar com amigos</button> <button class="kshare" onclick="document.getElementById('pesnya').scrollIntoView({behavior:'smooth'});document.getElementById('songBtn').click();" style="background:linear-gradient(180deg,#C9A6FF,#8E3BF5);color:#fff;box-shadow:0 5px 0 #5B21B6" type="button">🎵 Nossa música</button></div>
 </section>
+<section id="premStrip" style="padding:22px 0 0">
+<div class="wrap">
+<a class="pstrip" href="/pt/seriya-1/" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;text-decoration:none;color:#3a2300;background:linear-gradient(110deg,#FFC72C,#FF8A1F);border-radius:28px;padding:14px 22px;box-shadow:0 8px 0 #C98F00;font-weight:900;font-size:20px;text-align:center">
+<span id="psT">🎬 Estreia do episódio 1 «A Rocha do Tesouro» — 19 de dezembro</span>
+<span id="psC" style="background:#0B1240;color:#FFC72C;border-radius:999px;padding:6px 14px;font-size:17px"><span id="psL">Faltam para a estreia:</span> <b id="psD">0</b> <span id="psU">dias</span></span>
+</a>
+</div>
+</section>
 <section style="padding:22px 0 0">
 <div class="wrap">
 <a href="/pt/dver/" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;text-decoration:none;color:#fff;background:linear-gradient(110deg,#0B1240,#3B2A86);border-radius:28px;padding:14px 22px;box-shadow:0 10px 30px rgba(11,18,64,.25)">
@@ -592,6 +600,13 @@ var H={apikey:K,Authorization:'Bearer '+K};
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
 fetch(U+'?select=name,city,text&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(a){
   if(!a||!a.length)return;document.getElementById('reviewsList').innerHTML=a.map(function(x){return '<div class="review"><p>«'+esc(x.text)+'»</p><b>'+esc(x.name)+'</b>'+(x.city?' · '+esc(x.city):'')+'</div>';}).join('');}).catch(function(){});
+(function(){var T=Date.parse('2026-12-19T14:00:00Z');function g(){var d=T-Date.now();
+ if(d>0){var dd=Math.floor(d/86400000);if(dd<1){document.getElementById('psD').textContent=Math.ceil(d/3600000);document.getElementById('psU').textContent='h';}else{document.getElementById('psD').textContent=dd;}return;}
+ document.getElementById('psT').textContent='▶ Assistir ao episódio 1 «A Rocha do Tesouro»';document.getElementById('psC').style.display='none';
+ var tile=document.querySelector('a.kt'),href=tile?tile.getAttribute('href'):'/pt/seriya-1/';
+ var hb=document.querySelector('.hero .btn.main');if(hb){hb.textContent='▶ Assistir ao episódio 1';hb.setAttribute('href',href);}
+ var bd=document.querySelector('#seriya .badge');if(bd){bd.textContent='A estreia já está no YouTube — assista!';}
+}g();setInterval(g,60000);})();
 var f=document.getElementById('reviewForm'),m=document.getElementById('reviewMsg');
 f.addEventListener('submit',function(e){e.preventDefault();if(f.elements.website.value)return;
   var b=f.querySelector('button');b.disabled=true;m.style.color='';m.textContent='Enviando…';
