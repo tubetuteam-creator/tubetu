@@ -550,9 +550,9 @@ box.appendChild(b)})})();
 <div class="reviews" id="reviewsList"><div class="empty" style="grid-column:1/-1;margin:0">Henüz yorum yok — ilk siz olun!</div></div>
 <form class="rf" id="reviewForm">
 <b style="font-size:20px">Yorum bırak</b>
-<input maxlength="40" name="name" placeholder="Adınız (örneğin “Aliya'nın annesi”)" required=""/>
+<input maxlength="40" minlength="2" name="name" placeholder="Adınız (örneğin “Aliya'nın annesi”)" required=""/>
 <input maxlength="40" name="city" placeholder="Şehir (isteğe bağlı)"/>
-<textarea maxlength="600" name="text" placeholder="Size ve çocuğunuza ne hoşunuza gitti?" required=""></textarea>
+<textarea maxlength="600" minlength="10" name="text" placeholder="Size ve çocuğunuza ne hoşunuza gitti?" required=""></textarea>
 <input aria-hidden="true" autocomplete="off" class="hp" name="website" tabindex="-1"/>
 <label class="ch"><input name="ok" required="" type="checkbox"/> Yetişkinim ve adımla yazılmış yorumumun moderasyondan sonra sitede görünmesini kabul ediyorum.</label>
 <button class="btn main" type="submit">Gönder</button>

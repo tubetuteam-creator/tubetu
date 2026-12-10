@@ -569,9 +569,9 @@ box.appendChild(b)})})();
     <div class="reviews" id="reviewsList"><div class="empty" style="grid-column:1/-1;margin:0">Отзывов пока нет — будьте первыми!</div></div>
     <form class="rf" id="reviewForm">
       <b style="font-size:20px">Оставить отзыв</b>
-      <input name="name" placeholder="Ваше имя (например, «Мама Алии»)" maxlength="40" required>
+      <input name="name" placeholder="Ваше имя (например, «Мама Алии»)" minlength="2" maxlength="40" required>
       <input name="city" placeholder="Город (необязательно)" maxlength="40">
-      <textarea name="text" placeholder="Что понравилось вам и ребёнку?" maxlength="600" required></textarea>
+      <textarea name="text" placeholder="Что понравилось вам и ребёнку?" minlength="10" maxlength="600" required></textarea>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="ch"><input type="checkbox" name="ok" required> Я взрослый и согласен, что отзыв с моим именем появится на сайте после проверки.</label>
       <button class="btn main" type="submit">Отправить</button>

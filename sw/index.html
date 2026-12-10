@@ -550,9 +550,9 @@ box.appendChild(b)})})();
 <div class="reviews" id="reviewsList"><div class="empty" style="grid-column:1/-1;margin:0">Bado hakuna maoni — kuwa wa kwanza!</div></div>
 <form class="rf" id="reviewForm">
 <b style="font-size:20px">Acha maoni</b>
-<input maxlength="40" name="name" placeholder="Jina lako (k.m. «mama yake Aliya»)" required=""/>
+<input maxlength="40" minlength="2" name="name" placeholder="Jina lako (k.m. «mama yake Aliya»)" required=""/>
 <input maxlength="40" name="city" placeholder="Mji (si lazima)"/>
-<textarea maxlength="600" name="text" placeholder="Wewe na mtoto wako mlipenda nini?" required=""></textarea>
+<textarea maxlength="600" minlength="10" name="text" placeholder="Wewe na mtoto wako mlipenda nini?" required=""></textarea>
 <input aria-hidden="true" autocomplete="off" class="hp" name="website" tabindex="-1"/>
 <label class="ch"><input name="ok" required="" type="checkbox"/> Mimi ni mtu mzima na nakubali maoni yangu pamoja na jina langu yaonekane kwenye tovuti baada ya kukaguliwa.</label>
 <button class="btn main" type="submit">Tuma</button>

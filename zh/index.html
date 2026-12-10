@@ -550,9 +550,9 @@ box.appendChild(b)})})();
 <div class="reviews" id="reviewsList"><div class="empty" style="grid-column:1/-1;margin:0">还没有评价——快来做第一个吧！</div></div>
 <form class="rf" id="reviewForm">
 <b style="font-size:20px">写评价</b>
-<input maxlength="40" name="name" placeholder="您的称呼（例如「阿莉娅的妈妈」）" required=""/>
+<input maxlength="40" minlength="2" name="name" placeholder="您的称呼（例如「阿莉娅的妈妈」）" required=""/>
 <input maxlength="40" name="city" placeholder="城市（可选）"/>
-<textarea maxlength="600" name="text" placeholder="您和孩子喜欢什么？" required=""></textarea>
+<textarea maxlength="600" minlength="10" name="text" placeholder="您和孩子喜欢什么？" required=""></textarea>
 <input aria-hidden="true" autocomplete="off" class="hp" name="website" tabindex="-1"/>
 <label class="ch"><input name="ok" required="" type="checkbox"/> 我是成年人，同意我署名的评价经审核后在网站上展示。</label>
 <button class="btn main" type="submit">发送</button>

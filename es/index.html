@@ -550,9 +550,9 @@ box.appendChild(b)})})();
 <div class="reviews" id="reviewsList"><div class="empty" style="grid-column:1/-1;margin:0">Aún no hay opiniones — ¡sé el primero!</div></div>
 <form class="rf" id="reviewForm">
 <b style="font-size:20px">Dejar una opinión</b>
-<input maxlength="40" name="name" placeholder="Tu nombre (p. ej., «la mamá de Aliya»)" required=""/>
+<input maxlength="40" minlength="2" name="name" placeholder="Tu nombre (p. ej., «la mamá de Aliya»)" required=""/>
 <input maxlength="40" name="city" placeholder="Ciudad (opcional)"/>
-<textarea maxlength="600" name="text" placeholder="¿Qué les gustó a ti y a tu hijo?" required=""></textarea>
+<textarea maxlength="600" minlength="10" name="text" placeholder="¿Qué les gustó a ti y a tu hijo?" required=""></textarea>
 <input aria-hidden="true" autocomplete="off" class="hp" name="website" tabindex="-1"/>
 <label class="ch"><input name="ok" required="" type="checkbox"/> Soy adulto y acepto que mi opinión con mi nombre aparezca en la web tras la moderación.</label>
 <button class="btn main" type="submit">Enviar</button>

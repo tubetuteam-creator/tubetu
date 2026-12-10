@@ -550,9 +550,9 @@ box.appendChild(b)})})();
 <div class="reviews" id="reviewsList"><div class="empty" style="grid-column:1/-1;margin:0">No reviews yet — be the first!</div></div>
 <form class="rf" id="reviewForm">
 <b style="font-size:20px">Leave a review</b>
-<input maxlength="40" name="name" placeholder="Your name (e.g. “Aliya's mom”)" required=""/>
+<input maxlength="40" minlength="2" name="name" placeholder="Your name (e.g. “Aliya's mom”)" required=""/>
 <input maxlength="40" name="city" placeholder="City (optional)"/>
-<textarea maxlength="600" name="text" placeholder="What did you and your child like?" required=""></textarea>
+<textarea maxlength="600" minlength="10" name="text" placeholder="What did you and your child like?" required=""></textarea>
 <input aria-hidden="true" autocomplete="off" class="hp" name="website" tabindex="-1"/>
 <label class="ch"><input name="ok" required="" type="checkbox"/> I am an adult and agree that my review with my name will appear on the website after moderation.</label>
 <button class="btn main" type="submit">Send</button>

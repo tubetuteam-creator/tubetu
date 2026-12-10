@@ -550,9 +550,9 @@ box.appendChild(b)})})();
 <div class="reviews" id="reviewsList"><div class="empty" style="grid-column:1/-1;margin:0">अभी कोई समीक्षा नहीं — पहले बनें!</div></div>
 <form class="rf" id="reviewForm">
 <b style="font-size:20px">समीक्षा लिखें</b>
-<input maxlength="40" name="name" placeholder="आपका नाम (जैसे «आलिया की मम्मी»)" required=""/>
+<input maxlength="40" minlength="2" name="name" placeholder="आपका नाम (जैसे «आलिया की मम्मी»)" required=""/>
 <input maxlength="40" name="city" placeholder="शहर (वैकल्पिक)"/>
-<textarea maxlength="600" name="text" placeholder="आपको और बच्चे को क्या पसंद आया?" required=""></textarea>
+<textarea maxlength="600" minlength="10" name="text" placeholder="आपको और बच्चे को क्या पसंद आया?" required=""></textarea>
 <input aria-hidden="true" autocomplete="off" class="hp" name="website" tabindex="-1"/>
 <label class="ch"><input name="ok" required="" type="checkbox"/> मैं वयस्क हूँ और सहमत हूँ कि मेरे नाम के साथ मेरी समीक्षा मॉडरेशन के बाद वेबसाइट पर दिखे।</label>
 <button class="btn main" type="submit">भेजें</button>

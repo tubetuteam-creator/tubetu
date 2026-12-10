@@ -550,9 +550,9 @@ box.appendChild(b)})})();
 <div class="reviews" id="reviewsList"><div class="empty" style="grid-column:1/-1;margin:0">لا توجد آراء بعد — كن الأول!</div></div>
 <form class="rf" id="reviewForm">
 <b style="font-size:20px">اترك رأيك</b>
-<input maxlength="40" name="name" placeholder="اسمك (مثلًا «أم عالية»)" required=""/>
+<input maxlength="40" minlength="2" name="name" placeholder="اسمك (مثلًا «أم عالية»)" required=""/>
 <input maxlength="40" name="city" placeholder="المدينة (اختياري)"/>
-<textarea maxlength="600" name="text" placeholder="ما الذي أعجبك أنت وطفلك؟" required=""></textarea>
+<textarea maxlength="600" minlength="10" name="text" placeholder="ما الذي أعجبك أنت وطفلك؟" required=""></textarea>
 <input aria-hidden="true" autocomplete="off" class="hp" name="website" tabindex="-1"/>
 <label class="ch"><input name="ok" required="" type="checkbox"/> أنا شخص بالغ وأوافق على ظهور رأيي باسمي على الموقع بعد المراجعة.</label>
 <button class="btn main" type="submit">إرسال</button>
