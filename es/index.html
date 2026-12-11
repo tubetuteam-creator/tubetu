@@ -260,7 +260,7 @@ footer a{color:#fff}
 </header>
 <section aria-label="Para niños" class="kids">
 <div class="wrap kgrid">
-<a class="kt" href="/es/seriya-1/"><img alt="" loading="lazy" src="/assets/zastavka-poster.jpg"/><span class="ki"><b>▶️</b>Ver</span></a>
+<a class="kt" href="/es/seriya-1/"><img alt="" loading="lazy" src="/assets/zastavka-poster.jpg"/><span class="ki" id="ktPrem"><b>🎬</b>Estreno 19.12</span></a>
 <a class="kt" href="/es/igry/"><img alt="" loading="lazy" src="/assets/komanda.jpg"/><span class="ki"><b>🎮</b>Juegos</span></a>
 <a class="kt" href="/es/raskraska/"><img alt="" loading="lazy" src="/assets/col-asila.jpg" style="background:#fff"/><span class="ki"><b>🖍</b>Colorear</span></a>
 <a class="kt" href="/es/geroi/"><img alt="" loading="lazy" src="/assets/art-lisko.jpg"/><span class="ki"><b>⭐</b>Héroes</span></a>
@@ -317,6 +317,9 @@ footer a{color:#fff}
    Ролик с сайта: [mp4:Имя, подпись, дата выхода] — видео assets/promo/TUBETU_Имя.mp4, обложка assets/promo/mini/Имя.jpg (400 px).
    Ролик с датой сам появится на сайте в эту минуту (время Алматы, +05:00). Подписи перевести в i18n (strings.json + 9 языков). */
 (function(){var V=[
+ ['mp4:Pr22_Hrustik_web','Jrustik en el hielo por primera vez… ¿o no? ⛄❄️'],
+ ['mp4:Pr18_Utyata_web','Los patitos decidieron que Nyuj es su mamá 🐶🐥'],
+ ['mp4:Pr16_Odnu_web','Skot solo permitió un caramelo… 🍬'],
  ['mp4:Pr14_Kvasya_web','Kvasya quería mucho un helado 🍦'],
  ['mp4:Pr15_Nyukh_web','Nyuj creyó que era un caramelo… 🌶️'],
  ['mp4:Pr13_Dyusha_web','Diusha cree que es el más guapo 🦜'],
@@ -606,7 +609,7 @@ fetch(U+'?select=name,city,text&order=created_at.desc&limit=12',{headers:H}).the
   if(!a||!a.length)return;document.getElementById('reviewsList').innerHTML=a.map(function(x){return '<div class="review"><p>«'+esc(x.text)+'»</p><b>'+esc(x.name)+'</b>'+(x.city?' · '+esc(x.city):'')+'</div>';}).join('');}).catch(function(){});
 (function(){var T=Date.parse('2026-12-19T14:00:00Z');function g(){var d=T-Date.now();
  if(d>0){var dd=Math.floor(d/86400000);if(dd<1){document.getElementById('psD').textContent=Math.ceil(d/3600000);document.getElementById('psU').textContent='h';}else{document.getElementById('psD').textContent=dd;}return;}
- document.getElementById('psT').textContent='▶ Ver el episodio 1 «La Roca del Tesoro»';document.getElementById('psC').style.display='none';
+ document.getElementById('psT').textContent='▶ Ver el episodio 1 «La Roca del Tesoro»';var kp=document.getElementById('ktPrem');if(kp)kp.innerHTML='<b>▶️</b>'+'Ver';document.getElementById('psC').style.display='none';
  var tile=document.querySelector('a.kt'),href=tile?tile.getAttribute('href'):'/es/seriya-1/';
  var hb=document.querySelector('.hero .btn.main');if(hb){hb.textContent='▶ Ver el episodio 1';hb.setAttribute('href',href);}
  var bd=document.querySelector('#seriya .badge');if(bd){bd.textContent='¡El estreno ya está en YouTube — míralo!';}

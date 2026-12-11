@@ -48,6 +48,8 @@ video{width:100%;border-radius:24px;background:#000;display:block}
 #ytbox{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:16/9}#ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ytph img{width:100%;height:100%;object-fit:cover;opacity:.55;position:absolute;inset:0}.ytph p{position:absolute;inset:auto 0 0 0;margin:0;padding:18px;color:#fff;font-weight:900;font-size:18px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.8))}
 #after{margin-top:14px;text-align:center}
+.ytsoon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:#fff;background:radial-gradient(circle,rgba(11,18,64,.55),rgba(11,18,64,.85))}.ytbig{font-size:clamp(28px,7vw,54px);font-weight:900;color:#FFC72C;letter-spacing:2px;text-shadow:0 3px 0 #8a5a00}.ytdate{font-size:clamp(18px,4vw,26px);font-weight:900}.ytnote{font-weight:700;opacity:.95;max-width:460px}.ytcal{margin-top:6px}#ytbox{min-height:250px}@media(max-width:480px){.ytnote{font-size:14px}.ytsoon{gap:5px}}
+
 @media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.cd div{width:70px}}</style>
 <main class="w"><div class="crumbs"><a href="/es/">TUBETU</a> › Episodio 1</div>
 <section class="prem"><div style="font-weight:900;color:#FFC72C;letter-spacing:1px">EPISODIO 1</div><h1>La Roca del Tesoro</h1>
@@ -57,7 +59,7 @@ video{width:100%;border-radius:24px;background:#000;display:block}
 <div class="cta" style="justify-content:center"><button class="btn alt pbtn" id="calBtn" type="button">📅 Añadir al calendario</button><button class="btn alt pbtn" id="invBtn" type="button">📨 Invitar a amigos</button></div>
 <div class="cta inv" id="invRow" style="justify-content:center;display:none"><a class="btn alt pbtn" id="invWa" rel="noopener" target="_blank">WhatsApp</a><a class="btn alt pbtn" id="invTg" rel="noopener" target="_blank">Telegram</a><button class="btn alt pbtn" id="invCopy" type="button">🔗 Copiar enlace</button></div>
 <p id="invMsg" style="font-weight:800;min-height:1em;margin:6px 0 0"></p></section>
-<h2>Ver el episodio</h2><div id="ytbox"><div class="ytph"><img alt="" src="/assets/zastavka-poster.jpg"/><p>El episodio aparecerá aquí el 19 de diciembre. ¡Toca «Añadir al calendario» para no perdértelo!</p></div></div>
+<h2>Ver el episodio</h2><div id="ytbox"><div class="ytph"><img alt="" src="/assets/zastavka-poster.jpg"/><div class="ytsoon"><div class="ytbig">🎬 ESTRENO</div><div class="ytdate" data-tz="2026-12-19T19:00:00+05:00">19 de diciembre, 19:00 (Almaty)</div><div class="ytnote">El episodio aún no ha salido: aparecerá aquí el día del estreno.</div><button class="btn ytcal" onclick="document.getElementById('calBtn').click()" type="button">📅 Recuérdamelo</button></div><p style="display:none"></p></div></div>
 <div class="story" id="after" style="display:none"><p style="margin:0 0 10px">¿Te gustó el episodio? Escribe una opinión: ¡leemos todas!</p><a class="btn" href="/es/#otzyvy" id="revLink">✍️ Escribir opinión</a></div>
 <h2>Intro</h2><video controls="" playsinline="" poster="/assets/zastavka-poster.jpg" preload="none" src="/assets/zastavka.mp4"></video>
 <h2>De qué trata el episodio</h2><div class="story">
@@ -74,7 +76,7 @@ video{width:100%;border-radius:24px;background:#000;display:block}
 var T0=Date.parse('2026-12-19T14:00:00Z'),T1=T0+30*60000;
 var m=location.pathname.match(/^\/([a-z]{2})\//),L=m?m[1]:'ru',HL={kz:'kk'}[L]||L,pre=m?'/'+L:'';
 var url=location.origin+location.pathname.replace(/index\.html$/,'');
-if(!YT&&Date.now()>=T0){var ph=document.querySelector('.ytph p');if(ph){ph.innerHTML='<a style="color:#FFC72C" target="_blank" rel="noopener" href="https://www.youtube.com/@tubetuapp"></a>';ph.firstChild.textContent='¡El estreno ya está en YouTube — míralo!';}}
+if(!YT&&Date.now()>=T0){var so=document.querySelector('.ytsoon');if(so)so.remove();var ph=document.querySelector('.ytph p');if(ph){ph.style.display='';ph.innerHTML='<a style="color:#FFC72C" target="_blank" rel="noopener" href="https://www.youtube.com/@tubetuapp"></a>';ph.firstChild.textContent='¡El estreno ya está en YouTube — míralo!';}}
 if(YT){document.getElementById('ytbox').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+YT+'?rel=0&hl='+HL+'&cc_lang_pref='+HL+'" title="TUBETU" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
 var title='TUBETU — estreno del episodio 1 «La Roca del Tesoro»';
 var invite='¡Te invito al estreno de la serie animada TUBETU! Episodio 1 «La Roca del Tesoro», el 19 de diciembre.';

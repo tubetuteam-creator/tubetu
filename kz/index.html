@@ -260,7 +260,7 @@ footer a{color:#fff}
 </header>
 <section aria-label="Балаларға" class="kids">
 <div class="wrap kgrid">
-<a class="kt" href="/kz/seriya-1/"><img alt="" loading="lazy" src="/assets/zastavka-poster.jpg"/><span class="ki"><b>▶️</b>Көру</span></a>
+<a class="kt" href="/kz/seriya-1/"><img alt="" loading="lazy" src="/assets/zastavka-poster.jpg"/><span class="ki" id="ktPrem"><b>🎬</b>Премьера 19.12</span></a>
 <a class="kt" href="/kz/igry/"><img alt="" loading="lazy" src="/assets/komanda.jpg"/><span class="ki"><b>🎮</b>Ойындар</span></a>
 <a class="kt" href="/kz/raskraska/"><img alt="" loading="lazy" src="/assets/col-asila.jpg" style="background:#fff"/><span class="ki"><b>🖍</b>Бояу</span></a>
 <a class="kt" href="/kz/geroi/"><img alt="" loading="lazy" src="/assets/art-lisko.jpg"/><span class="ki"><b>⭐</b>Кейіпкерлер</span></a>
@@ -317,6 +317,9 @@ footer a{color:#fff}
    Ролик с сайта: [mp4:Имя, подпись, дата выхода] — видео assets/promo/TUBETU_Имя.mp4, обложка assets/promo/mini/Имя.jpg (400 px).
    Ролик с датой сам появится на сайте в эту минуту (время Алматы, +05:00). Подписи перевести в i18n (strings.json + 9 языков). */
 (function(){var V=[
+ ['mp4:Pr22_Hrustik_web','Хрустик алғаш рет мұзда… әлде жоқ па? ⛄❄️'],
+ ['mp4:Pr18_Utyata_web','Үйрек балапандары Нюхты аналары деп ойлады 🐶🐥'],
+ ['mp4:Pr16_Odnu_web','Скот тек бір кәмпит жеуге рұқсат етті… 🍬'],
  ['mp4:Pr14_Kvasya_web','Квася балмұздақты қатты қалады 🍦'],
  ['mp4:Pr15_Nyukh_web','Нюх мұны кәмпит деп ойлады… 🌶️'],
  ['mp4:Pr13_Dyusha_web','Дюша өзін ең сұлу деп ойлайды 🦜'],
@@ -606,7 +609,7 @@ fetch(U+'?select=name,city,text&order=created_at.desc&limit=12',{headers:H}).the
   if(!a||!a.length)return;document.getElementById('reviewsList').innerHTML=a.map(function(x){return '<div class="review"><p>«'+esc(x.text)+'»</p><b>'+esc(x.name)+'</b>'+(x.city?' · '+esc(x.city):'')+'</div>';}).join('');}).catch(function(){});
 (function(){var T=Date.parse('2026-12-19T14:00:00Z');function g(){var d=T-Date.now();
  if(d>0){var dd=Math.floor(d/86400000);if(dd<1){document.getElementById('psD').textContent=Math.ceil(d/3600000);document.getElementById('psU').textContent='сағ.';}else{document.getElementById('psD').textContent=dd;}return;}
- document.getElementById('psT').textContent='▶ 1-серияны көру «Қазына жартасы»';document.getElementById('psC').style.display='none';
+ document.getElementById('psT').textContent='▶ 1-серияны көру «Қазына жартасы»';var kp=document.getElementById('ktPrem');if(kp)kp.innerHTML='<b>▶️</b>'+'Көру';document.getElementById('psC').style.display='none';
  var tile=document.querySelector('a.kt'),href=tile?tile.getAttribute('href'):'/kz/seriya-1/';
  var hb=document.querySelector('.hero .btn.main');if(hb){hb.textContent='▶ 1-серияны көру';hb.setAttribute('href',href);}
  var bd=document.querySelector('#seriya .badge');if(bd){bd.textContent='Премьера YouTube-та шықты — көріңіз!';}
