@@ -90,3 +90,18 @@ var s;try{s=t.toLocaleString(LOC[c],{weekday:'short',day:'numeric',month:'short'
 var sp=document.createElement('span');sp.className='tz-local';sp.style.cssText='display:block;font-size:.85em;opacity:.85;margin-top:4px';sp.textContent='🕒 '+YO[c]+': '+s;el.appendChild(sp);el.setAttribute('data-tz-done','1');}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+/* TUBETU: строка соцсетей — над подвалом на всех страницах и в местах с class="socbar-slot" */
+(function(){
+var m=location.pathname.match(/^\/([a-z]{2})\//),L=m?m[1]:'ru';
+var TT={ru:'Смотрите TUBETU:',kz:'TUBETU-ді көріңіз:',en:'Watch TUBETU:',tr:'TUBETU’yu izleyin:',zh:'观看 TUBETU：',es:'Mira TUBETU:',hi:'TUBETU देखें:',sw:'Tazama TUBETU:',pt:'Assista TUBETU:',ar:'شاهدوا TUBETU:'};
+var S=[['YouTube','▶','#FF0000','https://www.youtube.com/@tubetuapp'],['TikTok','♪','#111','https://www.tiktok.com/@tubetu.team'],['Instagram','◎','linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)','https://www.instagram.com/tubetu.team'],['Telegram','✈','#2AABEE','https://t.me/tubetu_official']];
+function bar(){var d=document.createElement('div');d.className='tb-soc';
+d.innerHTML='<b>'+(TT[L]||TT.ru)+'</b>'+S.map(function(s){return '<a href="'+s[3]+'" target="_blank" rel="noopener" style="background:'+s[2]+'"><i>'+s[1]+'</i>'+s[0]+'</a>';}).join('');return d;}
+function run(){if(document.querySelector('.tb-soc-done'))return;if(/^\/([a-z]{2}\/)?(games|dver)\//.test(location.pathname)&&!document.querySelector('footer'))return;
+var st=document.createElement('style');st.textContent='.tb-soc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:18px 12px;font-family:inherit}.tb-soc b{width:100%;text-align:center;font-weight:900;font-size:18px;color:#3a2300}.tb-soc a{display:inline-flex;align-items:center;gap:7px;color:#fff!important;text-decoration:none!important;font-weight:900;font-size:16px;padding:11px 18px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25)}.tb-soc a i{font-style:normal}.socbar-slot .tb-soc{padding:14px 0 0;justify-content:flex-start}.socbar-slot .tb-soc b{width:auto;margin-right:4px}@media(max-width:480px){.tb-soc a{font-size:15px;padding:10px 14px}.socbar-slot .tb-soc{justify-content:center}.socbar-slot .tb-soc b{width:100%}}';
+document.head.appendChild(st);
+var sl=document.querySelectorAll('.socbar-slot');for(var i=0;i<sl.length;i++)sl[i].appendChild(bar());
+var f=document.querySelector('footer');var b=bar();b.classList.add('tb-soc-done');b.style.background='#FFF4D6';
+if(f)f.parentNode.insertBefore(b,f);else document.body.appendChild(b);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
