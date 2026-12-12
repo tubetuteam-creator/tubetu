@@ -94,7 +94,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 var m=location.pathname.match(/^\/([a-z]{2})\//),L=m?m[1]:'ru';
 var TT={ru:'Смотрите TUBETU:',kz:'TUBETU-ді көріңіз:',en:'Watch TUBETU:',tr:'TUBETU’yu izleyin:',zh:'观看 TUBETU：',es:'Mira TUBETU:',hi:'TUBETU देखें:',sw:'Tazama TUBETU:',pt:'Assista TUBETU:',ar:'شاهدوا TUBETU:'};
-var S=[['YouTube','▶','#FF0000','https://www.youtube.com/@tubetuapp'],['TikTok','♪','#111','https://www.tiktok.com/@tubetu.team'],['Instagram','◎','linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)','https://www.instagram.com/tubetu.team'],['Telegram','✈','#2AABEE','https://t.me/tubetu_official']];
+var S=[['YouTube','▶','#FF0000','https://www.youtube.com/@tubetuapp'],['TikTok','♪','#111','https://www.tiktok.com/@tubetu.team'],['Instagram','◎','linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)','https://www.instagram.com/tubetu.team'],[(L==='ru'||L==='kz')?'ВКонтакте':'VKontakte','VK','#0077FF','https://vk.com/tubetu_team'],['Telegram','✈','#2AABEE','https://t.me/tubetu_official']];
 function bar(){var d=document.createElement('div');d.className='tb-soc';
 d.innerHTML='<b>'+(TT[L]||TT.ru)+'</b>'+S.map(function(s){return '<a href="'+s[3]+'" target="_blank" rel="noopener" style="background:'+s[2]+'"><i>'+s[1]+'</i>'+s[0]+'</a>';}).join('');return d;}
 function run(){if(document.querySelector('.tb-soc-done'))return;if(/^\/([a-z]{2}\/)?(games|dver)\//.test(location.pathname)&&!document.querySelector('footer'))return;
