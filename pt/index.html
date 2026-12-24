@@ -94,6 +94,7 @@ h2{font-size:clamp(28px,4vw,44px);font-weight:900;margin:12px 0 12px;line-height
 
 /* EPISODE */
 .episode{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.episode iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius);box-shadow:0 18px 40px rgba(11,18,64,.25);background:#000}
 .episode video{width:100%;border-radius:var(--radius);box-shadow:0 18px 40px rgba(11,18,64,.25);background:#000}
 .badge{display:inline-block;background:var(--pink);color:#fff;font-weight:900;padding:6px 14px;border-radius:999px;font-size:14px}
 @media(max-width:860px){.episode{grid-template-columns:1fr}}
@@ -253,14 +254,14 @@ footer a{color:#fff}
 <h1>Um desenho em que a bondade volta</h1>
 <p>Quatro amigos e seus ajudantes divertidos voam para ajudar quem chamar. Episódio 1 — “A Rocha do Tesouro”.</p>
 <div class="btns">
-<a class="btn main" href="#seriya">▶ Ver a abertura</a>
+<a class="btn main" href="#seriya">▶ Assistir aos desenhos</a>
 <a class="btn ghost" href="#geroi">Conheça os heróis</a>
 </div>
 </div>
 </header>
 <section aria-label="Para crianças" class="kids">
 <div class="wrap kgrid">
-<a class="kt" href="/pt/seriya-1/"><img alt="" loading="lazy" src="/assets/zastavka-poster.jpg"/><span class="ki" id="ktPrem"><b>🎬</b>Estreia 19.12</span></a>
+<a class="kt" href="#seriya"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/cm9lWvwP8Hg/hqdefault.jpg"/><span class="ki"><b>▶️</b>Assistir</span></a>
 <a class="kt" href="/pt/igry/"><img alt="" loading="lazy" src="/assets/komanda.jpg"/><span class="ki"><b>🎮</b>Jogos</span></a>
 <a class="kt" href="/pt/raskraska/"><img alt="" loading="lazy" src="/assets/col-asila.jpg" style="background:#fff"/><span class="ki"><b>🖍</b>Colorir</span></a>
 <a class="kt" href="/pt/geroi/"><img alt="" loading="lazy" src="/assets/art-lisko.jpg"/><span class="ki"><b>⭐</b>Heróis</span></a>
@@ -269,12 +270,30 @@ footer a{color:#fff}
 </div>
 <div class="wrap" style="text-align:center;margin-top:14px"><button class="kshare" onclick="var b=document.querySelector('.tb-share');if(b)b.click();" type="button">📤 Compartilhar com amigos</button> <button class="kshare" onclick="document.getElementById('pesnya').scrollIntoView({behavior:'smooth'});document.getElementById('songBtn').click();" style="background:linear-gradient(180deg,#C9A6FF,#8E3BF5);color:#fff;box-shadow:0 5px 0 #5B21B6" type="button">🎵 Nossa música</button></div>
 </section>
-<section id="premStrip" style="padding:22px 0 0">
+<section id="seriya">
 <div class="wrap">
-<a class="pstrip" href="/pt/seriya-1/" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;text-decoration:none;color:#3a2300;background:linear-gradient(110deg,#FFC72C,#FF8A1F);border-radius:28px;padding:14px 22px;box-shadow:0 8px 0 #C98F00;font-weight:900;font-size:20px;text-align:center">
-<span id="psT">🎬 Estreia do episódio 1 «A Rocha do Tesouro» — 19 de dezembro</span>
-<span id="psC" style="background:#0B1240;color:#FFC72C;border-radius:999px;padding:6px 14px;font-size:17px"><span id="psL">Faltam para a estreia:</span> <b id="psD">0</b> <span id="psU">dias</span></span>
-</a>
+<span class="badge">Desenhos</span>
+<h2>Assista aos desenhos do TUBETU</h2>
+</div>
+<div class="wrap episode" style="margin-top:18px">
+<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" data-yt="cm9lWvwP8Hg" loading="lazy" src="https://www.youtube-nocookie.com/embed/cm9lWvwP8Hg?rel=0" title="TUBETU"></iframe>
+<div>
+<span class="badge">Novidade 🎄</span>
+<h2>Episódio especial. “Quem roubou o Natal?”</h2>
+<p class="lead">O ganancioso Skupshchik, o Bugor e os drones roubam a estrela da árvore! Bolas de neve, emboscada, batalha no gelo e perseguição de trenó — Lisko, Dobrik, Vionka e Asila salvam a festa. E ainda um boneco de neve, uma pista de patinação e uma canção de festa.</p>
+</div>
+</div>
+<div class="wrap episode" style="margin-top:28px">
+<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" data-yt="QVPSFbpQnRY" loading="lazy" src="https://www.youtube-nocookie.com/embed/QVPSFbpQnRY?rel=0" title="TUBETU"></iframe>
+<div>
+<span class="badge">Primeiro episódio</span>
+<h2>Episódio 1. “A Rocha do Tesouro”</h2>
+<p class="lead">O pequeno Miroshka desceu numa fenda de gelo atrás do seu cabritinho — e ficou preso. Lá em cima já voam o ganancioso Skupshchik e seus drones zumbidores: eles querem os cristais brilhantes. Lisko, Dobrik, Vionka e Asila saem voando da Rocha do Tesouro para ajudar. Será que chegam a tempo — e o que Skupshchik vai escolher quando tiver de escolher entre um cristal e uma vida?</p>
+<p class="lead"><a href="/pt/seriya-1/" style="font-weight:900">Tudo sobre o episódio →</a></p>
+<div class="btns" style="justify-content:flex-start;margin-top:14px">
+<a class="btn main" href="https://www.youtube.com/@tubetuapp" rel="noopener" target="_blank">Inscrever-se no YouTube</a>
+</div>
+</div>
 </div>
 </section>
 <section style="padding:22px 0 0">
@@ -284,20 +303,6 @@ footer a{color:#fff}
 <span style="flex:1;min-width:200px"><b style="font-size:22px;font-weight:900;display:block">Você sabe a senha do Ukh?</b><span style="opacity:.9;font-weight:700">Ukh guarda a porta secreta da Rocha. Diga a senha dos nossos vídeos — e entre!</span></span>
 <span style="background:#FFC72C;color:#3a2300;font-weight:900;padding:10px 18px;border-radius:999px;white-space:nowrap">Abrir a porta →</span>
 </a>
-</div>
-</section>
-<section id="seriya">
-<div class="wrap episode">
-<video controls="" playsinline="" poster="/assets/zastavka-poster.jpg" preload="none" src="/assets/zastavka.mp4"></video>
-<div>
-<span class="badge" data-tz="2026-12-19T19:00:00+05:00">Estreia 19 de dezembro, 19:00 (Almaty)</span>
-<h2>Episódio 1. “A Rocha do Tesouro”</h2>
-<p class="lead">O pequeno Miroshka desceu numa fenda de gelo atrás do seu cabritinho — e ficou preso. Lá em cima já voam o ganancioso Skupshchik e seus drones zumbidores: eles querem os cristais brilhantes. Lisko, Dobrik, Vionka e Asila saem voando da Rocha do Tesouro para ajudar. Será que chegam a tempo — e o que Skupshchik vai escolher quando tiver de escolher entre um cristal e uma vida?</p>
-<p class="lead">Inscreva-se no YouTube para não perder a estreia. <a href="/pt/seriya-1/" style="font-weight:900">Tudo sobre o episódio →</a></p>
-<div class="btns" style="justify-content:flex-start;margin-top:14px">
-<a class="btn main" href="https://www.youtube.com/@tubetuapp" rel="noopener" target="_blank">Inscrever-se no YouTube</a>
-</div>
-</div>
 </div>
 </section>
 <section id="video" style="background:#fff">
@@ -317,6 +322,11 @@ footer a{color:#fff}
    Ролик с сайта: [mp4:Имя, подпись, дата выхода] — видео assets/promo/TUBETU_Имя.mp4, обложка assets/promo/mini/Имя.jpg (400 px).
    Ролик с датой сам появится на сайте в эту минуту (время Алматы, +05:00). Подписи перевести в i18n (strings.json + 9 языков). */
 (function(){var V=[
+ ['mp4:S1_klip_09','Kvasya, cadê você? 🧸 Arrumação difícil'],
+ ['mp4:S1_klip_08','Nyukh se arruma para a geleira: capacete, pés de pato, hélice 😂'],
+ ['mp4:S1_klip_07','“Estou calmo! São as pernas que estão em pânico!” 🚀'],
+ ['mp4:S1_klip_06','“Vou comer a mesa agora!” 🐶🍦'],
+ ['mp4:S1_klip_05','Quem derrubou o fícus do Skot? 🐱🌿'],
  ['mp4:S1_klip_04','Justiça é pelo tamanho da barriga! 🧸🍬'],
  ['mp4:S1_klip_02','As orelhas acordaram antes do Nyukh 🐶'],
  ['mp4:S1_klip_01','Um despertador com asas 🦜⏰'],
@@ -618,13 +628,6 @@ var H={apikey:K,Authorization:'Bearer '+K};
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
 fetch(U+'?select=name,city,text&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(a){
   if(!a||!a.length)return;document.getElementById('reviewsList').innerHTML=a.map(function(x){return '<div class="review"><p>«'+esc(x.text)+'»</p><b>'+esc(x.name)+'</b>'+(x.city?' · '+esc(x.city):'')+'</div>';}).join('');}).catch(function(){});
-(function(){var T=Date.parse('2026-12-19T14:00:00Z');function g(){var d=T-Date.now();
- if(d>0){var dd=Math.floor(d/86400000);if(dd<1){document.getElementById('psD').textContent=Math.ceil(d/3600000);document.getElementById('psU').textContent='h';}else{document.getElementById('psD').textContent=dd;}return;}
- document.getElementById('psT').textContent='▶ Assistir ao episódio 1 «A Rocha do Tesouro»';var kp=document.getElementById('ktPrem');if(kp)kp.innerHTML='<b>▶️</b>'+'Assistir';document.getElementById('psC').style.display='none';
- var tile=document.querySelector('a.kt'),href=tile?tile.getAttribute('href'):'/pt/seriya-1/';
- var hb=document.querySelector('.hero .btn.main');if(hb){hb.textContent='▶ Assistir ao episódio 1';hb.setAttribute('href',href);}
- var bd=document.querySelector('#seriya .badge');if(bd){bd.textContent='A estreia já está no YouTube — assista!';}
-}g();setInterval(g,60000);})();
 var f=document.getElementById('reviewForm'),m=document.getElementById('reviewMsg');
 f.addEventListener('submit',function(e){e.preventDefault();if(f.elements.website.value)return;
   var b=f.querySelector('button');b.disabled=true;m.style.color='';m.textContent='Enviando…';
@@ -641,5 +644,6 @@ a.onplay=function(){b.textContent='❚❚';b.classList.add('on');};a.onpause=a.o
 a.ontimeupdate=function(){bar.style.width=(a.currentTime/(a.duration||1)*100)+'%';};})();
 </script>
 <script defer="" src="/i18n/switch.js"></script>
+<script>(function(){var m=location.pathname.match(/^\/([a-z]{2})\//),L=m?m[1]:"ru",HL={kz:"kk"}[L]||L;document.querySelectorAll("iframe[data-yt]").forEach(function(f){f.src="https://www.youtube-nocookie.com/embed/"+f.getAttribute("data-yt")+"?rel=0&hl="+HL+"&cc_lang_pref="+HL;});})();</script>
 </body>
 </html>

@@ -94,6 +94,7 @@ h2{font-size:clamp(28px,4vw,44px);font-weight:900;margin:12px 0 12px;line-height
 
 /* EPISODE */
 .episode{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.episode iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius);box-shadow:0 18px 40px rgba(11,18,64,.25);background:#000}
 .episode video{width:100%;border-radius:var(--radius);box-shadow:0 18px 40px rgba(11,18,64,.25);background:#000}
 .badge{display:inline-block;background:var(--pink);color:#fff;font-weight:900;padding:6px 14px;border-radius:999px;font-size:14px}
 @media(max-width:860px){.episode{grid-template-columns:1fr}}
@@ -253,14 +254,14 @@ footer a{color:#fff}
 <h1>Мейірім қайтып оралатын мультфильм</h1>
 <p>Төрт дос пен олардың көңілді көмекшілері шақырған әр адамға көмекке ұшады. 1-серия — «Қазына жартасы».</p>
 <div class="btns">
-<a class="btn main" href="#seriya">▶ Заставканы көру</a>
+<a class="btn main" href="#seriya">▶ Мультфильмдерді көру</a>
 <a class="btn ghost" href="#geroi">Кейіпкерлермен танысу</a>
 </div>
 </div>
 </header>
 <section aria-label="Балаларға" class="kids">
 <div class="wrap kgrid">
-<a class="kt" href="/kz/seriya-1/"><img alt="" loading="lazy" src="/assets/zastavka-poster.jpg"/><span class="ki" id="ktPrem"><b>🎬</b>Премьера 19.12</span></a>
+<a class="kt" href="#seriya"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/cm9lWvwP8Hg/hqdefault.jpg"/><span class="ki"><b>▶️</b>Көру</span></a>
 <a class="kt" href="/kz/igry/"><img alt="" loading="lazy" src="/assets/komanda.jpg"/><span class="ki"><b>🎮</b>Ойындар</span></a>
 <a class="kt" href="/kz/raskraska/"><img alt="" loading="lazy" src="/assets/col-asila.jpg" style="background:#fff"/><span class="ki"><b>🖍</b>Бояу</span></a>
 <a class="kt" href="/kz/geroi/"><img alt="" loading="lazy" src="/assets/art-lisko.jpg"/><span class="ki"><b>⭐</b>Кейіпкерлер</span></a>
@@ -269,12 +270,30 @@ footer a{color:#fff}
 </div>
 <div class="wrap" style="text-align:center;margin-top:14px"><button class="kshare" onclick="var b=document.querySelector('.tb-share');if(b)b.click();" type="button">📤 Достарыңмен бөліс</button> <button class="kshare" onclick="document.getElementById('pesnya').scrollIntoView({behavior:'smooth'});document.getElementById('songBtn').click();" style="background:linear-gradient(180deg,#C9A6FF,#8E3BF5);color:#fff;box-shadow:0 5px 0 #5B21B6" type="button">🎵 Біздің ән</button></div>
 </section>
-<section id="premStrip" style="padding:22px 0 0">
+<section id="seriya">
 <div class="wrap">
-<a class="pstrip" href="/kz/seriya-1/" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;text-decoration:none;color:#3a2300;background:linear-gradient(110deg,#FFC72C,#FF8A1F);border-radius:28px;padding:14px 22px;box-shadow:0 8px 0 #C98F00;font-weight:900;font-size:20px;text-align:center">
-<span id="psT">🎬 1-серияның премьерасы «Қазына жартасы» — 19 желтоқсан</span>
-<span id="psC" style="background:#0B1240;color:#FFC72C;border-radius:999px;padding:6px 14px;font-size:17px"><span id="psL">Премьераға дейін:</span> <b id="psD">0</b> <span id="psU">күн</span></span>
-</a>
+<span class="badge">Мультфильмдер</span>
+<h2>TUBETU мультфильмдерін көріңіз</h2>
+</div>
+<div class="wrap episode" style="margin-top:18px">
+<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" data-yt="cm9lWvwP8Hg" loading="lazy" src="https://www.youtube-nocookie.com/embed/cm9lWvwP8Hg?rel=0" title="TUBETU"></iframe>
+<div>
+<span class="badge">Жаңалық 🎄</span>
+<h2>Арнайы шығарылым. «Жаңа жылды кім ұрлады?»</h2>
+<p class="lead">Сараң Скупщик Бугормен және дрондарымен шыршадан жұлдызды ұрлап кетті! Қартоп, жасырынған шабуыл, мұздағы шайқас және шанамен қуғын — Лиско, Добрик, Вионка мен Асила мерекені құтқарады. Тағы да аққала, мұз айдыны және жаңа жылдық ән.</p>
+</div>
+</div>
+<div class="wrap episode" style="margin-top:28px">
+<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" data-yt="QVPSFbpQnRY" loading="lazy" src="https://www.youtube-nocookie.com/embed/QVPSFbpQnRY?rel=0" title="TUBETU"></iframe>
+<div>
+<span class="badge">Бірінші серия</span>
+<h2>1-серия. «Қазына жартасы»</h2>
+<p class="lead">Кішкентай Мирошка лақтың артынан мұз жарығына түсіп, қысылып қалды. Ал жоғарыда сараң Скупщик өзінің ызыңдаған дрондарымен айналып жүр: ол жарқыраған кристалдарды алғысы келеді. Лиско, Добрик, Вионка және Асила Қазына жартасынан көмекке ұшады. Олар үлгере ме — ал кристалл мен өмірдің бірін таңдау керек болғанда Скупщик не таңдайды?</p>
+<p class="lead"><a href="/kz/seriya-1/" style="font-weight:900">Серия туралы бәрі →</a></p>
+<div class="btns" style="justify-content:flex-start;margin-top:14px">
+<a class="btn main" href="https://www.youtube.com/@tubetuapp" rel="noopener" target="_blank">YouTube-қа жазылу</a>
+</div>
+</div>
 </div>
 </section>
 <section style="padding:22px 0 0">
@@ -284,20 +303,6 @@ footer a{color:#fff}
 <span style="flex:1;min-width:200px"><b style="font-size:22px;font-weight:900;display:block">Ухтың құпия сөзін білесің бе?</b><span style="opacity:.9;font-weight:700">Ух Жартастың құпия есігін күзетеді. Біздің видеолардағы құпия сөзді айт — да кір!</span></span>
 <span style="background:#FFC72C;color:#3a2300;font-weight:900;padding:10px 18px;border-radius:999px;white-space:nowrap">Есікті ашу →</span>
 </a>
-</div>
-</section>
-<section id="seriya">
-<div class="wrap episode">
-<video controls="" playsinline="" poster="/assets/zastavka-poster.jpg" preload="none" src="/assets/zastavka.mp4"></video>
-<div>
-<span class="badge" data-tz="2026-12-19T19:00:00+05:00">Премьера 19 желтоқсан, 19:00 (Алматы)</span>
-<h2>1-серия. «Қазына жартасы»</h2>
-<p class="lead">Кішкентай Мирошка лақтың артынан мұз жарығына түсіп, қысылып қалды. Ал жоғарыда сараң Скупщик өзінің ызыңдаған дрондарымен айналып жүр: ол жарқыраған кристалдарды алғысы келеді. Лиско, Добрик, Вионка және Асила Қазына жартасынан көмекке ұшады. Олар үлгере ме — ал кристалл мен өмірдің бірін таңдау керек болғанда Скупщик не таңдайды?</p>
-<p class="lead">Премьераны жіберіп алмау үшін YouTube-қа жазылыңыз. <a href="/kz/seriya-1/" style="font-weight:900">Серия туралы бәрі →</a></p>
-<div class="btns" style="justify-content:flex-start;margin-top:14px">
-<a class="btn main" href="https://www.youtube.com/@tubetuapp" rel="noopener" target="_blank">YouTube-қа жазылу</a>
-</div>
-</div>
 </div>
 </section>
 <section id="video" style="background:#fff">
@@ -317,6 +322,11 @@ footer a{color:#fff}
    Ролик с сайта: [mp4:Имя, подпись, дата выхода] — видео assets/promo/TUBETU_Имя.mp4, обложка assets/promo/mini/Имя.jpg (400 px).
    Ролик с датой сам появится на сайте в эту минуту (время Алматы, +05:00). Подписи перевести в i18n (strings.json + 9 языков). */
 (function(){var V=[
+ ['mp4:S1_klip_09','Квася, қайдасың? 🧸 Ауыр жиналыс'],
+ ['mp4:S1_klip_08','Нюх мұздыққа жиналуда: дулыға, ласт, пропеллер 😂'],
+ ['mp4:S1_klip_07','«Мен сабырлымын! Аяқтарым үрейленіп жатыр!» 🚀'],
+ ['mp4:S1_klip_06','«Қазір үстелді жеп қоямын!» 🐶🍦'],
+ ['mp4:S1_klip_05','Скоттың фикусын кім құлатты? 🐱🌿'],
  ['mp4:S1_klip_04','Әділдік — қарынның көлеміне қарай! 🧸🍬'],
  ['mp4:S1_klip_02','Құлақтар Нюхтан бұрын оянды 🐶'],
  ['mp4:S1_klip_01','Қанатты оятқыш 🦜⏰'],
@@ -618,13 +628,6 @@ var H={apikey:K,Authorization:'Bearer '+K};
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
 fetch(U+'?select=name,city,text&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(a){
   if(!a||!a.length)return;document.getElementById('reviewsList').innerHTML=a.map(function(x){return '<div class="review"><p>«'+esc(x.text)+'»</p><b>'+esc(x.name)+'</b>'+(x.city?' · '+esc(x.city):'')+'</div>';}).join('');}).catch(function(){});
-(function(){var T=Date.parse('2026-12-19T14:00:00Z');function g(){var d=T-Date.now();
- if(d>0){var dd=Math.floor(d/86400000);if(dd<1){document.getElementById('psD').textContent=Math.ceil(d/3600000);document.getElementById('psU').textContent='сағ.';}else{document.getElementById('psD').textContent=dd;}return;}
- document.getElementById('psT').textContent='▶ 1-серияны көру «Қазына жартасы»';var kp=document.getElementById('ktPrem');if(kp)kp.innerHTML='<b>▶️</b>'+'Көру';document.getElementById('psC').style.display='none';
- var tile=document.querySelector('a.kt'),href=tile?tile.getAttribute('href'):'/kz/seriya-1/';
- var hb=document.querySelector('.hero .btn.main');if(hb){hb.textContent='▶ 1-серияны көру';hb.setAttribute('href',href);}
- var bd=document.querySelector('#seriya .badge');if(bd){bd.textContent='Премьера YouTube-та шықты — көріңіз!';}
-}g();setInterval(g,60000);})();
 var f=document.getElementById('reviewForm'),m=document.getElementById('reviewMsg');
 f.addEventListener('submit',function(e){e.preventDefault();if(f.elements.website.value)return;
   var b=f.querySelector('button');b.disabled=true;m.style.color='';m.textContent='Жіберілуде…';
@@ -641,5 +644,6 @@ a.onplay=function(){b.textContent='❚❚';b.classList.add('on');};a.onpause=a.o
 a.ontimeupdate=function(){bar.style.width=(a.currentTime/(a.duration||1)*100)+'%';};})();
 </script>
 <script defer="" src="/i18n/switch.js"></script>
+<script>(function(){var m=location.pathname.match(/^\/([a-z]{2})\//),L=m?m[1]:"ru",HL={kz:"kk"}[L]||L;document.querySelectorAll("iframe[data-yt]").forEach(function(f){f.src="https://www.youtube-nocookie.com/embed/"+f.getAttribute("data-yt")+"?rel=0&hl="+HL+"&cc_lang_pref="+HL;});})();</script>
 </body>
 </html>
