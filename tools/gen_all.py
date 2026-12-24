@@ -176,11 +176,17 @@ def hero_pin(slug, src, group, lang):
     return p
 
 
+NEW_LA = ['skot', 'nyukh', 'khrustik', 'skupshchik', 'shnyr', 'schyotchik', 'tishka', 'miroshka', 'kozlyonok', 'mama_koza', 'yozhik', 'gus']
+SRC = {c[0]: c[1] for c in CHARS}
+PAL = [(40,150,210),(240,110,40),(150,60,170),(34,160,90),(220,60,90),(60,120,200)]
 RASK_HEROES = [('asila', (236, 72, 153)), ('dobrik', (34, 160, 90)), ('lisko', (245, 140, 30)),
                ('vionka', (140, 70, 220)), ('bugor', (60, 120, 200))]
 
 
 def lineart(key):
+    if not os.path.exists(f'{REPO}/raskraski/{key}.pdf') or key in NEW_LA:
+        g = Image.open(f'/tmp/pin/la/{key}.png').convert('L'); a = np.asarray(g); ys, xs = np.where(a < 160)
+        return g.crop((max(0, xs.min()-20), max(0, ys.min()-20), min(g.width, xs.max()+20), min(g.height, ys.max()+20))).convert('RGB')
     tmp = f'/tmp/pin/{key}_hi'
     if not os.path.exists(tmp + '.png'):
         subprocess.run(['pdftoppm', '-r', '150', '-png', '-singlefile', f'{REPO}/raskraski/{key}.pdf', tmp], check=True)
@@ -215,7 +221,13 @@ def rask_pin(key, accent, lang):
     lf = fit(la, cw - 60, chh - 60)
     card.paste(lf, ((cw - lf.width) // 2, (chh - lf.height) // 2))
     img.paste(card, (50, 290), rounded((cw, chh), 36))
-    art = fit(Image.open(f'{REPO}/assets/art-{key}.jpg').convert('RGB'), 280, 600)
+    ap = f'{REPO}/assets/art-{key}.jpg'
+    if os.path.exists(ap):
+        art0 = Image.open(ap).convert('RGB')
+    else:
+        art0 = load_char(SRC[key])
+        if is_blue_bg(art0): art0 = key_blue(art0, (255, 255, 255))
+    art = fit(art0, 280, 600)
     sw, sh = art.width + 24, art.height + 24
     sc = Image.new('RGB', (sw, sh), (255, 255, 255)); sc.paste(art, (12, 12))
     sx = 50 + cw + (W - 50 - cw - sw) // 2
@@ -251,4 +263,7 @@ if __name__ == '__main__':
         if which in ('all', 'rask') and lang != 'ru':
             for k, a in RASK_HEROES:
                 rask_pin(k, a, lang)
+        if which in ('all', 'rask', 'rasknew'):
+            for i, k in enumerate(NEW_LA):
+                rask_pin(k, PAL[i % len(PAL)], lang)
         print('done', lang)
