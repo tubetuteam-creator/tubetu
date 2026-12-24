@@ -60,6 +60,7 @@ video{width:100%;border-radius:24px;background:#000;display:block}
 <div class="cta inv" id="invRow" style="justify-content:center;display:none"><a class="btn alt pbtn" id="invWa" rel="noopener" target="_blank">WhatsApp</a><a class="btn alt pbtn" id="invTg" rel="noopener" target="_blank">Telegram</a><button class="btn alt pbtn" id="invCopy" type="button">🔗 Nakili kiungo</button></div>
 <p id="invMsg" style="font-weight:800;min-height:1em;margin:6px 0 0"></p></section>
 <h2>Tazama sehemu</h2><div id="ytbox"><div class="ytph"><img alt="" src="/assets/zastavka-poster.jpg"/><div class="ytsoon"><div class="ytbig">🎬 ONYESHO LA KWANZA</div><div class="ytdate" data-tz="2026-12-19T19:00:00+05:00">19 Desemba, saa 1:00 jioni (Almaty)</div><div class="ytnote">Kipindi bado hakijatoka — kitaonekana hapa siku ya onyesho la kwanza.</div><button class="btn ytcal" onclick="document.getElementById('calBtn').click()" type="button">📅 Nikumbushe</button></div><p style="display:none"></p></div></div>
+<p class="story" id="audHint" style="display:none;margin:10px 0 0;font-weight:800">Katuni kwa Kikazakh: kwenye kicheza bonyeza ⚙️ → “Wimbo wa sauti” → “Kikazakh”.</p>
 <div class="story" id="after" style="display:none"><p style="margin:0 0 10px">Umeipendaje sehemu hii? Andika maoni — tunasoma kila moja!</p><a class="btn" href="/sw/#otzyvy" id="revLink">✍️ Andika maoni</a></div>
 <h2>Utangulizi</h2><video controls="" playsinline="" poster="/assets/zastavka-poster.jpg" preload="none" src="/assets/zastavka.mp4"></video>
 <h2>Sehemu hii inahusu nini</h2><div class="story">
@@ -79,6 +80,7 @@ var url=location.origin+location.pathname.replace(/index\.html$/,'');
 if(!YT&&Date.now()>=T0){var so=document.querySelector('.ytsoon');if(so)so.remove();var ph=document.querySelector('.ytph p');if(ph){ph.style.display='';ph.innerHTML='<a style="color:#FFC72C" target="_blank" rel="noopener" href="https://www.youtube.com/@tubetuapp"></a>';ph.firstChild.textContent='Onyesho la kwanza tayari liko YouTube — litazame!';}}
 function showYT(){document.getElementById('ytbox').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+YT+'?rel=0&hl='+HL+'&cc_lang_pref='+HL+'" title="TUBETU" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
 /* плеер появляется за 10 минут до премьеры (раньше видео на YouTube ещё закрыто); если страница открыта заранее — сменится сама */
+if(L==='kz'){var ah=document.getElementById('audHint');if(ah)ah.style.display='';}
 if(YT){var TS=T0-10*60000;if(Date.now()>=TS)showYT();else setTimeout(showYT,Math.min(TS-Date.now(),2147000000));}
 var title='TUBETU — onyesho la kwanza la Sehemu ya 1 «Mwamba wa Hazina»';
 var invite='Karibu kwenye onyesho la kwanza la katuni TUBETU! Sehemu ya 1 «Mwamba wa Hazina» — 19 Desemba.';

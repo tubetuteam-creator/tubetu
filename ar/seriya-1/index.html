@@ -60,6 +60,7 @@ video{width:100%;border-radius:24px;background:#000;display:block}
 <div class="cta inv" id="invRow" style="justify-content:center;display:none"><a class="btn alt pbtn" id="invWa" rel="noopener" target="_blank">WhatsApp</a><a class="btn alt pbtn" id="invTg" rel="noopener" target="_blank">Telegram</a><button class="btn alt pbtn" id="invCopy" type="button">🔗 انسخ الرابط</button></div>
 <p id="invMsg" style="font-weight:800;min-height:1em;margin:6px 0 0"></p></section>
 <h2>شاهد الحلقة</h2><div id="ytbox"><div class="ytph"><img alt="" src="/assets/zastavka-poster.jpg"/><div class="ytsoon"><div class="ytbig">🎬 العرض الأول</div><div class="ytdate" data-tz="2026-12-19T19:00:00+05:00">19 ديسمبر، 19:00 (ألماتي)</div><div class="ytnote">الحلقة لم تُعرض بعد — ستظهر هنا يوم العرض الأول.</div><button class="btn ytcal" onclick="document.getElementById('calBtn').click()" type="button">📅 ذكّرني</button></div><p style="display:none"></p></div></div>
+<p class="story" id="audHint" style="display:none;margin:10px 0 0;font-weight:800">الكرتون بالكازاخية: في المشغل اضغط ⚙️ ← «المقطع الصوتي» ← «الكازاخية».</p>
 <div class="story" id="after" style="display:none"><p style="margin:0 0 10px">هل أعجبتك الحلقة؟ اكتب رأيك — نقرأ كل رأي!</p><a class="btn" href="/ar/#otzyvy" id="revLink">✍️ اكتب رأيك</a></div>
 <h2>المقدمة</h2><video controls="" playsinline="" poster="/assets/zastavka-poster.jpg" preload="none" src="/assets/zastavka.mp4"></video>
 <h2>عمّ تتحدث الحلقة</h2><div class="story">
@@ -79,6 +80,7 @@ var url=location.origin+location.pathname.replace(/index\.html$/,'');
 if(!YT&&Date.now()>=T0){var so=document.querySelector('.ytsoon');if(so)so.remove();var ph=document.querySelector('.ytph p');if(ph){ph.style.display='';ph.innerHTML='<a style="color:#FFC72C" target="_blank" rel="noopener" href="https://www.youtube.com/@tubetuapp"></a>';ph.firstChild.textContent='العرض الأول متاح على يوتيوب — شاهده!';}}
 function showYT(){document.getElementById('ytbox').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+YT+'?rel=0&hl='+HL+'&cc_lang_pref='+HL+'" title="TUBETU" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
 /* плеер появляется за 10 минут до премьеры (раньше видео на YouTube ещё закрыто); если страница открыта заранее — сменится сама */
+if(L==='kz'){var ah=document.getElementById('audHint');if(ah)ah.style.display='';}
 if(YT){var TS=T0-10*60000;if(Date.now()>=TS)showYT();else setTimeout(showYT,Math.min(TS-Date.now(),2147000000));}
 var title='TUBETU — العرض الأول للحلقة 1 «صخرة الكنز»';
 var invite='أدعوك إلى العرض الأول لمسلسل TUBETU الكرتوني! الحلقة 1 «صخرة الكنز» — 19 ديسمبر.';
